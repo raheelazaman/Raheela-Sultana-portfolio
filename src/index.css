@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------
+   Base
+--------------------------------------------- */
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+}
+
+body {
+  @apply bg-void text-ink font-body antialiased transition-colors duration-500;
+  overflow-x: hidden;
+}
+
+body.light {
+  @apply bg-pearl text-[#241938];
+}
+
+::selection {
+  background: #7c3aed;
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #4c1d95;
+  border-radius: 999px;
+}
+
+/* ---------------------------------------------
+   Reusable component classes
+--------------------------------------------- */
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-12;
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32;
+  }
+
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .light .glass {
+    @apply bg-white/60 border-black/5;
+  }
+
+  .heading-eyebrow {
+  @apply font-serif italic tracking-[0.15em] text-xl text-amethyst-bright/90;
+}
+
+  .heading-xl {
+    @apply font-display font-semibold text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-tight;
+  }
+
+  .heading-lg {
+    @apply font-display font-semibold text-3xl sm:text-4xl md:text-5xl leading-tight tracking-tight;
+  }
+
+  .body-text {
+    @apply text-ink-muted leading-relaxed text-base md:text-lg;
+  }
+
+  .light .body-text {
+    @apply text-[#4B3E68];
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-amethyst-bright via-amethyst-light to-aurum-soft;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-body font-medium text-sm tracking-wide text-void bg-gradient-to-r from-amethyst-bright to-amethyst overflow-hidden transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] shadow-glow;
+  }
+
+  .btn-outline {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-body font-medium text-sm tracking-wide text-ink border border-white/20 hover:border-amethyst-bright/70 hover:bg-white/5 transition-all duration-300;
+  }
+
+  .light .btn-outline {
+    @apply text-[#241938] border-black/15 hover:bg-black/5;
+  }
+
+  .card-surface {
+    @apply glass rounded-2xl transition-all duration-500;
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+}
+
+/* ---------------------------------------------
+   Signature element: the "current" rail
+   A vertical thread of light that runs down the
+   page, pulsing at each visited section — a nod
+   to circuits / current running through code.
+--------------------------------------------- */
+.current-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  z-index: 40;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(124, 58, 237, 0.15) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.current-rail__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, #d4af37, #a855f7 60%, #7c3aed);
+  box-shadow: 0 0 16px 2px rgba(168, 85, 247, 0.7);
+  transform-origin: top;
+}
+
+@media (max-width: 767px) {
+  .current-rail {
+    display: none;
+  }
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
